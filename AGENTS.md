@@ -23,25 +23,16 @@ As long as the built-in WordPress environment is running, you can access the rel
 
 Use the relevant `agent-browser` skill to learn how to use the CLI tool.
 
-<!-- opensrc:start -->
+## Viewing 3P dependencies' source code
 
-## Source Code Reference
-
-Source code for dependencies is available in `opensrc/` for deeper understanding of implementation details.
-
-See `opensrc/sources.json` for the list of available packages and their versions.
-
-Use this source code when you need to understand how a package works internally, not just its types/interface.
-
-### Fetching Additional Source Code
-
-To fetch source code for a package or repository you need to understand, run:
+In many cases, the best way to understand how a dependency works is to look at its codebase. This is more accurate than reviewing documentation, which is usually not as precise and can get out of date. Use the `opensrc` package to fetch source code from a GitHub repo and see the local directory where you can find it in:
 
 ```bash
-npx opensrc <package>           # npm package (e.g., npx opensrc zod)
-npx opensrc pypi:<package>      # Python package (e.g., npx opensrc pypi:requests)
-npx opensrc crates:<package>    # Rust crate (e.g., npx opensrc crates:serde)
-npx opensrc <owner>/<repo>      # GitHub repo (e.g., npx opensrc vercel/ai)
+# Example: WordPress Core source code
+npx opensrc path WordPress/wordpress-develop
+
+# Example: PHP AI Client package source code
+npx opensrc path WordPress/php-ai-client
 ```
 
-<!-- opensrc:end -->
+This command will fetch the relevant source code if needed, and return the absolute path where to find it in your environment.
